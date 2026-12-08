@@ -1,8 +1,7 @@
 # FireTV Remapper Manager
 
 <p align="center">
-  <strong>Android companion app (Kotlin) to configure, deploy, and control <code>firetv-remapper.sh</code> 
-    on Amazon Fire TV over Wi-Fi ADB
+  <strong>Android companion app (Kotlin) to configure, deploy, and control <code>firetv-remapper.sh</code> on Amazon Fire TV
 </p>
 
 <p align="center">
