@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">FireTV Remapper</string>
+
+    <string name="tab_connection">Conexão</string>
+    <string name="tab_packages">Pacotes</string>
+    <string name="tab_editor">Editor</string>
+    <string name="tab_control">Controle</string>
+
+    <string name="label_ip">IP do Fire TV</string>
+    <string name="label_port">Porta</string>
+    <string name="btn_connect">Conectar</string>
+    <string name="btn_disconnect">Desconectar</string>
+    <string name="status_disconnected">Desconectado</string>
+
+    <string name="label_app1">Prime Video (APP01)</string>
+    <string name="label_app1_code">Código do botão App 1 (ex: 02e9)</string>
+    <string name="label_app2">Netflix (APP02)</string>
+    <string name="label_app2_code">Código do botão App 2 (ex: 02e8)</string>
+    <string name="label_app3">Disney+ (APP03)</string>
+    <string name="label_app3_code">Código do botão App 3 (ex: 02ea)</string>
+    <string name="label_app4">Hulu (APP04)</string>
+    <string name="label_app4_code">Código do botão App 4 (ex: 02eb)</string>
+    <string name="label_livetv_package">Pacote do Live TV</string>
+    <string name="label_livetv_target">Activity de destino do Live TV</string>
+    <string name="btn_save_packages">Salvar</string>
+    <string name="btn_install_script">Instalar script</string>
+
+    <string name="btn_load_default">Carregar padrão</string>
+    <string name="btn_apply_packages">Aplicar pacotes no código</string>
+    <string name="btn_save_local">Salvar localmente</string>
+    <string name="btn_push">Enviar para o Fire TV</string>
+
+    <string name="btn_stop">Parar</string>
+    <string name="btn_start">Iniciar</string>
+    <string name="btn_status">Status</string>
+    <string name="btn_log">Ver log</string>
+</resources>

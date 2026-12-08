@@ -1,0 +1,73 @@
+package com.kevin.firetvmanager.ui
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import com.kevin.firetvmanager.AdbManager
+import com.kevin.firetvmanager.databinding.FragmentControlBinding
+import kotlinx.coroutines.launch
+
+class ControlFragment : Fragment() {
+
+    private var _binding: FragmentControlBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentControlBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        binding.btnStop.setOnClickListener {
+            // Kills both the supervisor/worker shells and any stray getevent,
+            // the same cleanup firetv-remapper.sh stop does, plus getevent
+            // for good measure in case a copy is stuck.
+            run("pkill -f firetv-remapper.sh; pkill -f getevent; echo '(parado)'")
+        }
+
+        binding.btnStart.setOnClickListener {
+            val path = binding.editScriptPath.text?.toString()?.trim()
+                ?.ifEmpty { "/sdcard/firetv-remapper.sh" } ?: "/sdcard/firetv-remapper.sh"
+            // The script detaches and backgrounds itself (via setsid/supervise),
+            // nohup here is just extra insurance for the shell exec itself.
+            run("cd /sdcard && nohup sh \"$path\" >/dev/null 2>&1 & sleep 1; echo '(iniciado)'")
+        }
+
+        binding.btnStatus.setOnClickListener {
+            val path = binding.editScriptPath.text?.toString()?.trim()
+                ?.ifEmpty { "/sdcard/firetv-remapper.sh" } ?: "/sdcard/firetv-remapper.sh"
+            run("sh \"$path\" status")
+        }
+
+        binding.btnLog.setOnClickListener {
+            val logPath = binding.editLogPath.text?.toString()?.trim()
+                ?.ifEmpty { "/sdcard/firetv-remapper.log" } ?: "/sdcard/firetv-remapper.log"
+            run("tail -n 100 \"$logPath\"")
+        }
+    }
+
+    private fun run(command: String) {
+        setBusy(true)
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = AdbManager.shell(command)
+            setBusy(false)
+            binding.textOutput.text = result.getOrElse { "Erro: ${it.message}" }
+        }
+    }
+
+    private fun setBusy(busy: Boolean) {
+        binding.progress.visibility = if (busy) View.VISIBLE else View.GONE
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}
