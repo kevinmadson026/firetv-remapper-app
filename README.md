@@ -1,7 +1,7 @@
 # FireTV Remapper Manager
 
 <p align="center">
-  <strong>Android companion app (Kotlin) to configure, deploy, and control <code>firetv-remapper.sh</code> on Amazon Fire TV over Wi-Fi ADB — no PC or Termux required.</strong>
+  <strong>Android companion app (Kotlin) to configure, deploy, and control <code>firetv-remapper.sh</code> on Amazon Fire TV over Wi-Fi ADB
 </p>
 
 <p align="center">
@@ -102,7 +102,7 @@ FireTVRemapperManager/
 
 ### Visão Geral
 
-O **FireTV Remapper Manager** é um aplicativo Android nativo desenvolvido em Kotlin que se conecta diretamente ao seu Amazon Fire TV pela rede Wi-Fi local utilizando um cliente ADB escrito em Kotlin puro ([`dadb`](https://github.com/mobile-dev-inc/dadb)). Com ele, você pode remapear os botões dedicados de streaming do controle remoto do Fire TV (Prime Video, Netflix, Disney+, Hulu e Live TV) para abrir qualquer aplicativo instalado, sem precisar de computador ou Termux.
+O **FireTV Remapper Manager** é um aplicativo Android nativo desenvolvido em Kotlin que se conecta diretamente ao seu Amazon Fire TV pela rede Wi-Fi local utilizando um cliente ADB escrito em Kotlin puro ([`dadb`](https://github.com/mobile-dev-inc/dadb)). Com ele, você pode remapear os botões dedicados de streaming do controle remoto do Fire TV (Prime Video, Netflix, Disney+, Hulu e Live TV) para abrir qualquer aplicativo instalado.
 
 ### Funcionalidades
 
