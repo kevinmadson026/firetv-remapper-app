@@ -25,11 +25,13 @@ class ControlFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        updateControls()
 
         binding.btnStop.setOnClickListener {
             setBusy(true)
             viewLifecycleOwner.lifecycleScope.launch {
-                AdbManager.shell("pkill -f firetv-remapper.sh; pkill -f getevent")
+                AdbManager.shell("pkill -9 -f firetv-remapper.sh; pkill -9 -f getevent")
+                AdbManager.setScriptRunningState(false)
                 setBusy(false)
                 binding.textOutput.text = getString(R.string.msg_stopped)
             }
@@ -40,7 +42,8 @@ class ControlFragment : Fragment() {
                 ?.ifEmpty { "/sdcard/firetv-remapper.sh" } ?: "/sdcard/firetv-remapper.sh"
             setBusy(true)
             viewLifecycleOwner.lifecycleScope.launch {
-                AdbManager.shell("cd /sdcard && nohup sh \"$path\" >/dev/null 2>&1 & sleep 1")
+                AdbManager.shell("pkill -9 -f firetv-remapper.sh; pkill -9 -f getevent; cd /sdcard && nohup sh \"$path\" >/dev/null 2>&1 & sleep 1")
+                AdbManager.setScriptRunningState(true)
                 setBusy(false)
                 binding.textOutput.text = getString(R.string.msg_started)
             }
@@ -50,6 +53,9 @@ class ControlFragment : Fragment() {
             val path = binding.editScriptPath.text?.toString()?.trim()
                 ?.ifEmpty { "/sdcard/firetv-remapper.sh" } ?: "/sdcard/firetv-remapper.sh"
             run("sh \"$path\" status")
+            viewLifecycleOwner.lifecycleScope.launch {
+                AdbManager.checkScriptStatus()
+            }
         }
 
         binding.btnLog.setOnClickListener {
@@ -69,8 +75,26 @@ class ControlFragment : Fragment() {
         }
     }
 
+    private fun updateControls() {
+        val connected = AdbManager.isConnected
+        binding.btnStart.isEnabled = connected
+        binding.btnStop.isEnabled = connected
+        binding.btnStatus.isEnabled = connected
+        binding.btnLog.isEnabled = connected
+    }
+
     private fun setBusy(busy: Boolean) {
         binding.progress.visibility = if (busy) View.VISIBLE else View.GONE
+        val connected = AdbManager.isConnected
+        binding.btnStart.isEnabled = !busy && connected
+        binding.btnStop.isEnabled = !busy && connected
+        binding.btnStatus.isEnabled = !busy && connected
+        binding.btnLog.isEnabled = !busy && connected
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateControls()
     }
 
     override fun onDestroyView() {

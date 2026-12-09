@@ -64,7 +64,7 @@ object ScriptStore {
     }
 
     private fun getAssignment(script: String, name: String): String? {
-        val regex = Regex("(?m)^\s*${Regex.escape(name)}="([^"]*)"")
+        val regex = Regex("(?m)^\\s*${Regex.escape(name)}=\"([^\"]*)\"")
         return regex.find(script)?.groupValues?.getOrNull(1)
     }
 
@@ -93,13 +93,13 @@ object ScriptStore {
         if (value.isEmpty()) return script
         // Matches lines like: NAME="old value"   # comment
         // but not a commented-out line (starting with #).
-        val regex = Regex("(?m)^${Regex.escape(name)}="[^"]*"")
+        val regex = Regex("(?m)^${Regex.escape(name)}=\"[^\"]*\"")
         if (!regex.containsMatchIn(script)) return script
         var first = true
         return regex.replace(script) { match ->
             if (first) {
                 first = false
-                "$name="$value""
+                "$name=\"$value\""
             } else {
                 match.value
             }

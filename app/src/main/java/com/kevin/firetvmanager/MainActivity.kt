@@ -7,9 +7,11 @@ import android.widget.ArrayAdapter
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.lifecycleScope
 import com.google.android.material.tabs.TabLayoutMediator
 import com.kevin.firetvmanager.databinding.ActivityMainBinding
 import com.kevin.firetvmanager.ui.PagerAdapter
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
@@ -40,8 +42,35 @@ class MainActivity : AppCompatActivity() {
             tab.text = titles[position]
         }.attach()
 
+        setupLedStatus()
         setupThemeToggle()
         setupLanguageSpinner()
+    }
+
+    private fun setupLedStatus() {
+        updateLed(AdbManager.isScriptRunning)
+        AdbManager.onStatusChanged = { running ->
+            runOnUiThread {
+                updateLed(running)
+            }
+        }
+    }
+
+    private fun updateLed(running: Boolean) {
+        binding.viewLedStatus.setBackgroundResource(
+            if (running) R.drawable.led_green else R.drawable.led_red
+        )
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (AdbManager.isConnected) {
+            lifecycleScope.launch {
+                AdbManager.checkScriptStatus()
+            }
+        } else {
+            updateLed(false)
+        }
     }
 
     private fun applySavedTheme() {
@@ -88,11 +117,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupLanguageSpinner() {
-        val languages = listOf("PT-BR 🇧🇷", "EN-US 🇺🇸")
+        val languages = listOf("🇧🇷", "🇺🇸")
         val langTags = listOf("pt-BR", "en-US")
 
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, languages)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        val adapter = ArrayAdapter(this, R.layout.spinner_flag_item, languages)
+        adapter.setDropDownViewResource(R.layout.spinner_flag_dropdown_item)
         binding.spinnerLanguage.adapter = adapter
 
         val currentSaved = prefs.language

@@ -1,4 +1,3 @@
-
 package com.kevin.firetvmanager
 
 import android.content.Context
@@ -23,11 +22,48 @@ object AdbManager {
     @Volatile
     private var lastPort: Int = 0
 
+    @Volatile
+    var isScriptRunning: Boolean = false
+        private set
+
+    var onStatusChanged: ((Boolean) -> Unit)? = null
+
     val isConnected: Boolean
         get() = dadb != null
 
     val currentTarget: String?
         get() = lastIp?.let { "$it:$lastPort" }
+
+    fun setScriptRunningState(running: Boolean) {
+        isScriptRunning = running
+        onStatusChanged?.invoke(running)
+    }
+
+    suspend fun checkScriptStatus(): Boolean = withContext(Dispatchers.IO) {
+        if (!isConnected) {
+            setScriptRunningState(false)
+            return@withContext false
+        }
+        val running = runCatching {
+            val pgrepRes = dadb?.shell("pgrep -f firetv-remapper.sh")
+            if (pgrepRes != null && pgrepRes.exitCode == 0 && pgrepRes.output.trim().isNotEmpty()) {
+                true
+            } else {
+                val statusRes = dadb?.shell("sh /sdcard/firetv-remapper.sh status")
+                if (statusRes != null && statusRes.exitCode == 0) {
+                    val out = statusRes.output
+                    out.contains("RUNNING", ignoreCase = true) ||
+                    out.contains("WORKER", ignoreCase = true) ||
+                    (out.contains("supervisor=") && !out.contains("supervisor=\n") && !out.endsWith("supervisor="))
+                } else {
+                    false
+                }
+            }
+        }.getOrDefault(false)
+
+        setScriptRunningState(running)
+        running
+    }
 
     /**
      * Reads the persisted ADB key pair.
@@ -105,6 +141,7 @@ object AdbManager {
             dadb = null
             lastIp = null
             lastPort = 0
+            setScriptRunningState(false)
         }
     }
 

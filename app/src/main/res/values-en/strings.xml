@@ -18,6 +18,7 @@
     <string name="btn_install_script">Install script</string>
     <string name="toast_script_installed">Installed successfully! Default script is now running on Fire TV.\n\n%1$s</string>
     <string name="toast_script_install_failed">Failed to install script: %1$s</string>
+    <string name="toast_script_already_exists">The script is already installed on the Fire TV (/sdcard/firetv-remapper.sh). Use the Editor or Control tab to update or manage it.</string>
     <string name="err_push_file">Failed to push file</string>
     <string name="err_start_script">Failed to start script</string>
 

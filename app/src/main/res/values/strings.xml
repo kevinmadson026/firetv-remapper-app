@@ -18,6 +18,7 @@
     <string name="btn_install_script">Instalar script</string>
     <string name="toast_script_installed">Instalado com êxito! O script padrão agora passou a rodar no Fire TV.\n\n%1$s</string>
     <string name="toast_script_install_failed">Falha ao instalar script: %1$s</string>
+    <string name="toast_script_already_exists">O script já está instalado no Fire TV (/sdcard/firetv-remapper.sh). Use a aba Editor ou Controle para atualizar ou gerenciar.</string>
     <string name="err_push_file">Falha ao enviar arquivo</string>
     <string name="err_start_script">Falha ao iniciar script</string>
 

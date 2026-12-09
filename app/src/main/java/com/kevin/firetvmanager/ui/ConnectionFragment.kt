@@ -50,6 +50,7 @@ class ConnectionFragment : Fragment() {
                 setBusy(false)
                 result.onSuccess {
                     Toast.makeText(requireContext(), getString(R.string.toast_connected, ip, port), Toast.LENGTH_SHORT).show()
+                    AdbManager.checkScriptStatus()
                 }.onFailure { e ->
                     Toast.makeText(
                         requireContext(),
@@ -73,6 +74,12 @@ class ConnectionFragment : Fragment() {
             viewLifecycleOwner.lifecycleScope.launch {
                 runCatching {
                     val context = requireContext()
+
+                    val checkRes = AdbManager.shell("[ -f /sdcard/firetv-remapper.sh ] && echo 'exists'")
+                    if (checkRes.getOrNull()?.contains("exists") == true) {
+                        return@runCatching "ALREADY_EXISTS"
+                    }
+
                     val p = Prefs(context)
                     val localScript = ScriptStore.readLocal(context)
                     val updatedScript = ScriptStore.applyPackages(localScript, p)
@@ -82,17 +89,26 @@ class ConnectionFragment : Fragment() {
                     val pushRes = AdbManager.push(localFile, "/sdcard/firetv-remapper.sh")
                     check(pushRes.isSuccess) { pushRes.exceptionOrNull()?.message ?: getString(R.string.err_push_file) }
 
-                    val startRes = AdbManager.shell("cd /sdcard && nohup sh /sdcard/firetv-remapper.sh >/dev/null 2>&1 & sleep 1; sh /sdcard/firetv-remapper.sh status")
+                    val startRes = AdbManager.shell("pkill -9 -f firetv-remapper.sh; pkill -9 -f getevent; cd /sdcard && nohup sh /sdcard/firetv-remapper.sh >/dev/null 2>&1 & sleep 1; sh /sdcard/firetv-remapper.sh status")
                     check(startRes.isSuccess) { startRes.exceptionOrNull()?.message ?: getString(R.string.err_start_script) }
 
                     startRes.getOrThrow()
                 }.onSuccess { output ->
                     setBusy(false)
-                    Toast.makeText(
-                        requireContext(),
-                        getString(R.string.toast_script_installed, output),
-                        Toast.LENGTH_LONG
-                    ).show()
+                    if (output == "ALREADY_EXISTS") {
+                        Toast.makeText(
+                            requireContext(),
+                            getString(R.string.toast_script_already_exists),
+                            Toast.LENGTH_LONG
+                        ).show()
+                    } else {
+                        AdbManager.setScriptRunningState(true)
+                        Toast.makeText(
+                            requireContext(),
+                            getString(R.string.toast_script_installed, output),
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
                 }.onFailure { e ->
                     setBusy(false)
                     Toast.makeText(
@@ -109,7 +125,18 @@ class ConnectionFragment : Fragment() {
     private fun setBusy(busy: Boolean) {
         binding.progress.visibility = if (busy) View.VISIBLE else View.GONE
         binding.btnConnect.isEnabled = !busy
-        binding.btnInstallScript.isEnabled = !busy
+        binding.btnInstallScript.isEnabled = !busy && AdbManager.isConnected
+        binding.btnDisconnect.isEnabled = !busy && AdbManager.isConnected
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateStatus()
+        if (AdbManager.isConnected) {
+            viewLifecycleOwner.lifecycleScope.launch {
+                AdbManager.checkScriptStatus()
+            }
+        }
     }
 
     private fun updateStatus() {
@@ -120,11 +147,7 @@ class ConnectionFragment : Fragment() {
             getString(R.string.status_disconnected)
         }
         binding.btnInstallScript.visibility = if (connected) View.VISIBLE else View.GONE
-    }
-
-    override fun onResume() {
-        super.onResume()
-        updateStatus()
+        binding.btnDisconnect.isEnabled = connected
     }
 
     override fun onDestroyView() {
