@@ -13,6 +13,19 @@ object ScriptStore {
     private const val ASSET_NAME = "firetv-remapper-default.sh"
     private const val LOCAL_NAME = "firetv-remapper.sh"
 
+    data class ScriptPackages(
+        val app1Package: String? = null,
+        val app2Package: String? = null,
+        val app3Package: String? = null,
+        val app4Package: String? = null,
+        val liveTvPackage: String? = null,
+        val liveTvTarget: String? = null,
+        val app1Code: String? = null,
+        val app2Code: String? = null,
+        val app3Code: String? = null,
+        val app4Code: String? = null
+    )
+
     fun localFile(context: Context): File = File(context.filesDir, LOCAL_NAME)
 
     fun readDefault(context: Context): String =
@@ -29,6 +42,30 @@ object ScriptStore {
 
     fun writeLocal(context: Context, content: String) {
         localFile(context).writeText(content, Charsets.UTF_8)
+    }
+
+    /**
+     * Parses APP01..APP04, LIVETV_PACKAGE/LIVETV_TARGET and TARGET_EVENT_*
+     * assignments from [script].
+     */
+    fun parsePackages(script: String): ScriptPackages {
+        return ScriptPackages(
+            app1Package = getAssignment(script, "APP01_PACKAGE"),
+            app2Package = getAssignment(script, "APP02_PACKAGE"),
+            app3Package = getAssignment(script, "APP03_PACKAGE"),
+            app4Package = getAssignment(script, "APP04_PACKAGE"),
+            liveTvPackage = getAssignment(script, "LIVETV_PACKAGE"),
+            liveTvTarget = getAssignment(script, "LIVETV_TARGET"),
+            app1Code = getAssignment(script, "TARGET_EVENT_PRIMEVIDEO"),
+            app2Code = getAssignment(script, "TARGET_EVENT_NETFLIX"),
+            app3Code = getAssignment(script, "TARGET_EVENT_DISNEY"),
+            app4Code = getAssignment(script, "TARGET_EVENT_HULU")
+        )
+    }
+
+    private fun getAssignment(script: String, name: String): String? {
+        val regex = Regex("(?m)^\s*${Regex.escape(name)}="([^"]*)"")
+        return regex.find(script)?.groupValues?.getOrNull(1)
     }
 
     /**
@@ -56,13 +93,13 @@ object ScriptStore {
         if (value.isEmpty()) return script
         // Matches lines like: NAME="old value"   # comment
         // but not a commented-out line (starting with #).
-        val regex = Regex("(?m)^${Regex.escape(name)}=\"[^\"]*\"")
+        val regex = Regex("(?m)^${Regex.escape(name)}="[^"]*"")
         if (!regex.containsMatchIn(script)) return script
         var first = true
         return regex.replace(script) { match ->
             if (first) {
                 first = false
-                "$name=\"$value\""
+                "$name="$value""
             } else {
                 match.value
             }

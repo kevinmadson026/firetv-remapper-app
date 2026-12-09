@@ -33,7 +33,10 @@ class EditorFragment : Fragment() {
         binding.editScript.setText(ScriptStore.readLocal(requireContext()))
 
         binding.btnLoadDefault.setOnClickListener {
-            binding.editScript.setText(ScriptStore.readDefault(requireContext()))
+            val defaultScript = ScriptStore.readDefault(requireContext())
+            binding.editScript.setText(defaultScript)
+            ScriptStore.writeLocal(requireContext(), defaultScript)
+            prefs.syncFromScript(defaultScript)
             Toast.makeText(requireContext(), getString(R.string.toast_default_loaded), Toast.LENGTH_SHORT).show()
         }
 
@@ -41,6 +44,7 @@ class EditorFragment : Fragment() {
             val current = binding.editScript.text?.toString().orEmpty()
             val updated = ScriptStore.applyPackages(current, prefs)
             binding.editScript.setText(updated)
+            ScriptStore.writeLocal(requireContext(), updated)
             Toast.makeText(requireContext(), getString(R.string.toast_packages_applied), Toast.LENGTH_SHORT).show()
         }
 
@@ -66,8 +70,20 @@ class EditorFragment : Fragment() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (_binding != null) {
+            val local = ScriptStore.readLocal(requireContext())
+            if (binding.editScript.text?.toString() != local) {
+                binding.editScript.setText(local)
+            }
+        }
+    }
+
     private fun saveLocal() {
-        ScriptStore.writeLocal(requireContext(), binding.editScript.text?.toString().orEmpty())
+        val content = binding.editScript.text?.toString().orEmpty()
+        ScriptStore.writeLocal(requireContext(), content)
+        prefs.syncFromScript(content)
     }
 
     private fun setBusy(busy: Boolean) {
