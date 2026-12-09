@@ -13,6 +13,14 @@
 <a name="english"></a>
 ## 🇺🇸 English
 
+screenshots:
+
+<img width="720" height="1600" alt="79e5d12d-9cc3-4949-b96a-190ad38242f1" src="https://github.com/user-attachments/assets/812fcd30-98a8-458f-aa77-2a98592e9d49" />
+
+
+latest apk link: https://drive.google.com/file/d/156qfevbX2Tl_KEZvAlofnKRwjRctREJ_/view?usp=sharing
+
+
 ### Overview
 
 **FireTV Remapper Manager** is a native Android application written in Kotlin that connects directly to your Amazon Fire TV over your local Wi-Fi network using a pure-Kotlin ADB client ([`dadb`](https://github.com/mobile-dev-inc/dadb)). It allows you to remap the dedicated streaming shortcut buttons on your Fire TV remote (Prime Video, Netflix, Disney+, Hulu, and Live TV) to any installed application without needing a computer or Termux.
