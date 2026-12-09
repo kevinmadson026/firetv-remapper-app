@@ -12,11 +12,11 @@
 ## 📱 Screenshots
 
 <p align="center">
-  <img src="screenshots/packages.jpg" width="220" alt="Packages Tab" />
+  <img src="screenshots/pacotes.jpg" width="220" alt="Packages Tab" />
   &nbsp;&nbsp;
   <img src="screenshots/editor.jpg" width="220" alt="Editor Tab" />
   &nbsp;&nbsp;
-  <img src="screenshots/control.jpg" width="220" alt="Control Tab" />
+  <img src="screenshots/controle.jpg" width="220" alt="Control Tab" />
 </p>
 
 ---
