@@ -12,11 +12,14 @@
 ## 📱 Screenshots
 
 <p align="center">
+  <img src="screenshots/conexao.jpg" width="220" alt="Connect Tab" />
+  &nbsp;&nbsp;
   <img src="screenshots/pacotes.jpg" width="220" alt="Packages Tab" />
   &nbsp;&nbsp;
   <img src="screenshots/editor.jpg" width="220" alt="Editor Tab" />
   &nbsp;&nbsp;
   <img src="screenshots/controle.jpg" width="220" alt="Control Tab" />
+
 </p>
 
 ---
