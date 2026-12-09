@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.kevin.firetvmanager.AdbManager
+import com.kevin.firetvmanager.R
 import com.kevin.firetvmanager.databinding.FragmentControlBinding
 import kotlinx.coroutines.launch
 
@@ -26,18 +27,23 @@ class ControlFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.btnStop.setOnClickListener {
-            // Kills both the supervisor/worker shells and any stray getevent,
-            // the same cleanup firetv-remapper.sh stop does, plus getevent
-            // for good measure in case a copy is stuck.
-            run("pkill -f firetv-remapper.sh; pkill -f getevent; echo '(parado)'")
+            setBusy(true)
+            viewLifecycleOwner.lifecycleScope.launch {
+                AdbManager.shell("pkill -f firetv-remapper.sh; pkill -f getevent")
+                setBusy(false)
+                binding.textOutput.text = getString(R.string.msg_stopped)
+            }
         }
 
         binding.btnStart.setOnClickListener {
             val path = binding.editScriptPath.text?.toString()?.trim()
                 ?.ifEmpty { "/sdcard/firetv-remapper.sh" } ?: "/sdcard/firetv-remapper.sh"
-            // The script detaches and backgrounds itself (via setsid/supervise),
-            // nohup here is just extra insurance for the shell exec itself.
-            run("cd /sdcard && nohup sh \"$path\" >/dev/null 2>&1 & sleep 1; echo '(iniciado)'")
+            setBusy(true)
+            viewLifecycleOwner.lifecycleScope.launch {
+                AdbManager.shell("cd /sdcard && nohup sh \"$path\" >/dev/null 2>&1 & sleep 1")
+                setBusy(false)
+                binding.textOutput.text = getString(R.string.msg_started)
+            }
         }
 
         binding.btnStatus.setOnClickListener {
@@ -58,7 +64,8 @@ class ControlFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             val result = AdbManager.shell(command)
             setBusy(false)
-            binding.textOutput.text = result.getOrElse { "Erro: ${it.message}" }
+            val errPrefix = getString(R.string.err_prefix, "")
+            binding.textOutput.text = result.getOrElse { "$errPrefix ${it.message}" }
         }
     }
 

@@ -2,7 +2,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="?attr/customAppBg">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,8 +15,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/label_ip"
-            android:textColorHint="#555555"
-            app:hintTextColor="#000000">
+            app:hintTextColor="?attr/customTextColor">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editIp"
@@ -23,7 +23,7 @@
                 android:layout_height="wrap_content"
                 android:inputType="text"
                 android:singleLine="true"
-                android:textColor="#000000" />
+                android:textColor="?attr/customTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -31,8 +31,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:hint="@string/label_port"
-            android:textColorHint="#555555"
-            app:hintTextColor="#000000">
+            app:hintTextColor="?attr/customTextColor">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPort"
@@ -40,7 +39,7 @@
                 android:layout_height="wrap_content"
                 android:inputType="number"
                 android:singleLine="true"
-                android:textColor="#000000" />
+                android:textColor="?attr/customTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
@@ -65,8 +64,8 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/btn_disconnect"
-                android:textColor="#000000"
-                app:strokeColor="#000000" />
+                android:textColor="?attr/customTextColor"
+                app:strokeColor="?attr/customButtonStroke" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
@@ -76,9 +75,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="@string/btn_install_script"
-            android:textColor="#000000"
-            app:strokeColor="#000000"
-            android:visibility="gone" />
+            android:textColor="?attr/customTextColor"
+            android:visibility="gone"
+            app:strokeColor="?attr/customButtonStroke" />
 
         <TextView
             android:id="@+id/textStatus"
@@ -86,7 +85,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="@string/status_disconnected"
-            android:textColor="#000000"
+            android:textColor="?attr/customTextColor"
             android:textStyle="bold" />
 
         <ProgressBar

@@ -7,14 +7,9 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.kevin.firetvmanager.Prefs
+import com.kevin.firetvmanager.R
 import com.kevin.firetvmanager.databinding.FragmentPackagesBinding
 
-/**
- * Lets the user edit the four app package names the remapper script swaps
- * to, plus the Live TV package/target activity. These are only stored here;
- * use the Editor tab's "Aplicar pacotes no código" button to write them into
- * the script text before pushing it to the Fire TV.
- */
 class PackagesFragment : Fragment() {
 
     private var _binding: FragmentPackagesBinding? = null
@@ -54,7 +49,7 @@ class PackagesFragment : Fragment() {
             prefs.app4Code = binding.editApp4Code.text?.toString()?.trim().orEmpty().ifEmpty { "02eb" }
             prefs.liveTvPackage = binding.editLiveTvPackage.text?.toString()?.trim().orEmpty()
             prefs.liveTvTarget = binding.editLiveTvTarget.text?.toString()?.trim().orEmpty()
-            Toast.makeText(requireContext(), "Pacotes e códigos salvos.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), getString(R.string.toast_packages_saved), Toast.LENGTH_SHORT).show()
         }
     }
 

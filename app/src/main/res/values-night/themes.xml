@@ -1,0 +1,27 @@
+<resources>
+    <style name="Theme.FireTVRemapperManager" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primary_dark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/dark_background</item>
+
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:textColorSecondary">@color/dark_text_secondary</item>
+        <item name="android:textColor">@color/dark_text</item>
+        <item name="android:editTextColor">@color/dark_text</item>
+        <item name="android:textColorHint">@color/dark_text_secondary</item>
+
+        <item name="colorSurface">@color/dark_surface</item>
+        <item name="colorOnSurface">@color/dark_text</item>
+        <item name="colorOnBackground">@color/dark_text</item>
+
+        <item name="customAppBg">@color/dark_background</item>
+        <item name="customSurfaceBg">@color/dark_surface</item>
+        <item name="customTextColor">@color/dark_text</item>
+        <item name="customButtonStroke">@color/dark_text</item>
+        <item name="customDivider">@color/dark_divider</item>
+        <item name="customTabTextColor">#AAAAAA</item>
+        <item name="customTabSelectedTextColor">#FFFFFF</item>
+        <item name="customTabIndicator">#FFFFFF</item>
+    </style>
+</resources>

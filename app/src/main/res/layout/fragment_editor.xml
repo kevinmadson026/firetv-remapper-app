@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/customAppBg"
     android:orientation="vertical"
     android:padding="8dp">
 
@@ -11,13 +12,12 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:background="#F5F5F5"
+        android:background="?attr/customSurfaceBg"
         android:fontFamily="monospace"
         android:gravity="top|start"
         android:inputType="textMultiLine|textNoSuggestions"
         android:padding="8dp"
-        android:textColor="#000000"
-        android:textColorHint="#555555"
+        android:textColor="?attr/customTextColor"
         android:textSize="12sp" />
 
     <com.google.android.material.textfield.TextInputEditText
@@ -27,8 +27,7 @@
         android:layout_marginTop="8dp"
         android:singleLine="true"
         android:text="/sdcard/firetv-remapper.sh"
-        android:textColor="#000000"
-        android:textColorHint="#555555" />
+        android:textColor="?attr/customTextColor" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -44,9 +43,9 @@
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
             android:text="@string/btn_load_default"
-            android:textColor="#000000"
+            android:textColor="?attr/customTextColor"
             android:textSize="11sp"
-            app:strokeColor="#000000" />
+            app:strokeColor="?attr/customButtonStroke" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnApplyPackages"
@@ -56,9 +55,9 @@
             android:layout_marginHorizontal="4dp"
             android:layout_weight="1"
             android:text="@string/btn_apply_packages"
-            android:textColor="#000000"
+            android:textColor="?attr/customTextColor"
             android:textSize="11sp"
-            app:strokeColor="#000000" />
+            app:strokeColor="?attr/customButtonStroke" />
     </LinearLayout>
 
     <LinearLayout
@@ -75,9 +74,9 @@
             android:layout_marginEnd="4dp"
             android:layout_weight="1"
             android:text="@string/btn_save_local"
-            android:textColor="#000000"
+            android:textColor="?attr/customTextColor"
             android:textSize="11sp"
-            app:strokeColor="#000000" />
+            app:strokeColor="?attr/customButtonStroke" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPush"

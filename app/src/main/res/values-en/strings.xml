@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">FireTV Remapper</string>
+
+    <string name="tab_connection">Connection</string>
+    <string name="tab_packages">Packages</string>
+    <string name="tab_editor">Editor</string>
+    <string name="tab_control">Control</string>
+
+    <string name="label_ip">Fire TV IP</string>
+    <string name="label_port">Port</string>
+    <string name="btn_connect">Connect</string>
+    <string name="btn_disconnect">Disconnect</string>
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_connected">Connected to %1$s</string>
+    <string name="toast_enter_ip">Please enter the Fire TV IP.</string>
+    <string name="toast_connected">Connected to %1$s:%2$d</string>
+    <string name="toast_connect_failed">Connection failed: %1$s\n\nIf this is your first time, accept the debugging prompt on your Fire TV screen and try again.</string>
+    <string name="btn_install_script">Install script</string>
+    <string name="toast_script_installed">Installed successfully! Default script is now running on Fire TV.\n\n%1$s</string>
+    <string name="toast_script_install_failed">Failed to install script: %1$s</string>
+    <string name="err_push_file">Failed to push file</string>
+    <string name="err_start_script">Failed to start script</string>
+
+    <string name="label_app1">Prime Video (APP01)</string>
+    <string name="label_app1_code">App 1 button code (e.g.: 02e9)</string>
+    <string name="label_app2">Netflix (APP02)</string>
+    <string name="label_app2_code">App 2 button code (e.g.: 02e8)</string>
+    <string name="label_app3">Disney+ (APP03)</string>
+    <string name="label_app3_code">App 3 button code (e.g.: 02ea)</string>
+    <string name="label_app4">Hulu (APP04)</string>
+    <string name="label_app4_code">App 4 button code (e.g.: 02eb)</string>
+    <string name="label_livetv_package">Live TV package</string>
+    <string name="label_livetv_target">Live TV target Activity</string>
+    <string name="btn_save_packages">Save</string>
+    <string name="toast_packages_saved">Packages and codes saved.</string>
+
+    <string name="btn_load_default">Load default</string>
+    <string name="btn_apply_packages">Apply packages to code</string>
+    <string name="btn_save_local">Save locally</string>
+    <string name="btn_push">Push to Fire TV</string>
+    <string name="toast_default_loaded">Default version loaded (not saved yet).</string>
+    <string name="toast_packages_applied">Package names applied to code.</string>
+    <string name="toast_saved_local">Saved locally.</string>
+    <string name="toast_pushed">Script pushed to %1$s.</string>
+    <string name="toast_push_failed">Failed to push: %1$s</string>
+
+    <string name="btn_stop">Stop</string>
+    <string name="btn_start">Start</string>
+    <string name="btn_status">Status</string>
+    <string name="btn_log">View log</string>
+    <string name="msg_stopped">(service stopped)</string>
+    <string name="msg_started">(service started)</string>
+    <string name="err_not_connected">Not connected. Open Connection tab first.</string>
+    <string name="err_prefix">Error: %1$s</string>
+</resources>

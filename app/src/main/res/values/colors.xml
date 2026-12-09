@@ -2,8 +2,19 @@
     <color name="primary">#1565C0</color>
     <color name="primary_dark">#0D47A1</color>
     <color name="accent">#FFA000</color>
-    <color name="background">#FFFFFF</color>
-    <color name="surface">#F5F5F5</color>
+
+    <color name="light_background">#FFFFFF</color>
+    <color name="light_surface">#F5F5F5</color>
+    <color name="light_text">#000000</color>
+    <color name="light_text_secondary">#555555</color>
+    <color name="light_divider">#DDDDDD</color>
+
+    <color name="dark_background">#121212</color>
+    <color name="dark_surface">#1E1E1E</color>
+    <color name="dark_text">#FFFFFF</color>
+    <color name="dark_text_secondary">#AAAAAA</color>
+    <color name="dark_divider">#333333</color>
+
     <color name="black">#000000</color>
     <color name="white">#FFFFFF</color>
 </resources>

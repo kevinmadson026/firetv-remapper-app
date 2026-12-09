@@ -2,7 +2,8 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="?attr/customAppBg">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,15 +15,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/label_app1"
-            android:textColorHint="#555555"
-            app:hintTextColor="#000000">
+            app:hintTextColor="?attr/customTextColor">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editApp1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
-                android:textColor="#000000" />
+                android:textColor="?attr/customTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -30,15 +30,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:hint="@string/label_app1_code"
-            android:textColorHint="#555555"
-            app:hintTextColor="#000000">
+            app:hintTextColor="?attr/customTextColor">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editApp1Code"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
-                android:textColor="#000000" />
+                android:textColor="?attr/customTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -46,15 +45,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:hint="@string/label_app2"
-            android:textColorHint="#555555"
-            app:hintTextColor="#000000">
+            app:hintTextColor="?attr/customTextColor">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editApp2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
-                android:textColor="#000000" />
+                android:textColor="?attr/customTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -62,15 +60,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:hint="@string/label_app2_code"
-            android:textColorHint="#555555"
-            app:hintTextColor="#000000">
+            app:hintTextColor="?attr/customTextColor">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editApp2Code"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
-                android:textColor="#000000" />
+                android:textColor="?attr/customTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -78,15 +75,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:hint="@string/label_app3"
-            android:textColorHint="#555555"
-            app:hintTextColor="#000000">
+            app:hintTextColor="?attr/customTextColor">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editApp3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
-                android:textColor="#000000" />
+                android:textColor="?attr/customTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -94,15 +90,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:hint="@string/label_app3_code"
-            android:textColorHint="#555555"
-            app:hintTextColor="#000000">
+            app:hintTextColor="?attr/customTextColor">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editApp3Code"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
-                android:textColor="#000000" />
+                android:textColor="?attr/customTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -110,15 +105,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:hint="@string/label_app4"
-            android:textColorHint="#555555"
-            app:hintTextColor="#000000">
+            app:hintTextColor="?attr/customTextColor">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editApp4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
-                android:textColor="#000000" />
+                android:textColor="?attr/customTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -126,36 +120,34 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:hint="@string/label_app4_code"
-            android:textColorHint="#555555"
-            app:hintTextColor="#000000">
+            app:hintTextColor="?attr/customTextColor">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editApp4Code"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
-                android:textColor="#000000" />
+                android:textColor="?attr/customTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginVertical="16dp"
-            android:background="#DDDDDD" />
+            android:background="?attr/customDivider" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/label_livetv_package"
-            android:textColorHint="#555555"
-            app:hintTextColor="#000000">
+            app:hintTextColor="?attr/customTextColor">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editLiveTvPackage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
-                android:textColor="#000000" />
+                android:textColor="?attr/customTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -163,15 +155,14 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:hint="@string/label_livetv_target"
-            android:textColorHint="#555555"
-            app:hintTextColor="#000000">
+            app:hintTextColor="?attr/customTextColor">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editLiveTvTarget"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:singleLine="true"
-                android:textColor="#000000" />
+                android:textColor="?attr/customTextColor" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.button.MaterialButton

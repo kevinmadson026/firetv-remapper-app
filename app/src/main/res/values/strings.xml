@@ -11,6 +11,15 @@
     <string name="btn_connect">Conectar</string>
     <string name="btn_disconnect">Desconectar</string>
     <string name="status_disconnected">Desconectado</string>
+    <string name="status_connected">Conectado a %1$s</string>
+    <string name="toast_enter_ip">Informe o IP do Fire TV.</string>
+    <string name="toast_connected">Conectado a %1$s:%2$d</string>
+    <string name="toast_connect_failed">Falha ao conectar: %1$s\n\nSe for a primeira vez, aceite o pedido de depuração na tela do Fire TV e tente de novo.</string>
+    <string name="btn_install_script">Instalar script</string>
+    <string name="toast_script_installed">Instalado com êxito! O script padrão agora passou a rodar no Fire TV.\n\n%1$s</string>
+    <string name="toast_script_install_failed">Falha ao instalar script: %1$s</string>
+    <string name="err_push_file">Falha ao enviar arquivo</string>
+    <string name="err_start_script">Falha ao iniciar script</string>
 
     <string name="label_app1">Prime Video (APP01)</string>
     <string name="label_app1_code">Código do botão App 1 (ex: 02e9)</string>
@@ -23,15 +32,24 @@
     <string name="label_livetv_package">Pacote do Live TV</string>
     <string name="label_livetv_target">Activity de destino do Live TV</string>
     <string name="btn_save_packages">Salvar</string>
-    <string name="btn_install_script">Instalar script</string>
+    <string name="toast_packages_saved">Pacotes e códigos salvos.</string>
 
     <string name="btn_load_default">Carregar padrão</string>
     <string name="btn_apply_packages">Aplicar pacotes no código</string>
     <string name="btn_save_local">Salvar localmente</string>
     <string name="btn_push">Enviar para o Fire TV</string>
+    <string name="toast_default_loaded">Versão padrão carregada (ainda não salva).</string>
+    <string name="toast_packages_applied">Nomes de pacote aplicados ao código.</string>
+    <string name="toast_saved_local">Salvo neste aparelho.</string>
+    <string name="toast_pushed">Script enviado para %1$s.</string>
+    <string name="toast_push_failed">Falha ao enviar: %1$s</string>
 
     <string name="btn_stop">Parar</string>
     <string name="btn_start">Iniciar</string>
     <string name="btn_status">Status</string>
     <string name="btn_log">Ver log</string>
+    <string name="msg_stopped">(serviço parado)</string>
+    <string name="msg_started">(serviço iniciado)</string>
+    <string name="err_not_connected">Não conectado. Abra a aba Conexão primeiro.</string>
+    <string name="err_prefix">Erro: %1$s</string>
 </resources>

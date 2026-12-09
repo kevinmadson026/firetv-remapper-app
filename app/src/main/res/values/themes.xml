@@ -1,17 +1,27 @@
 <resources>
-    <style name="Theme.FireTVRemapperManager" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Theme.FireTVRemapperManager" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryDark">@color/primary_dark</item>
         <item name="colorAccent">@color/accent</item>
-        <item name="android:windowBackground">@color/background</item>
+        <item name="android:windowBackground">@color/light_background</item>
 
-        <item name="android:textColorPrimary">@color/black</item>
-        <item name="android:textColorSecondary">@color/black</item>
-        <item name="android:textColor">@color/black</item>
-        <item name="android:editTextColor">@color/black</item>
-        <item name="android:textColorHint">#555555</item>
+        <item name="android:textColorPrimary">@color/light_text</item>
+        <item name="android:textColorSecondary">@color/light_text_secondary</item>
+        <item name="android:textColor">@color/light_text</item>
+        <item name="android:editTextColor">@color/light_text</item>
+        <item name="android:textColorHint">@color/light_text_secondary</item>
 
-        <item name="colorOnSurface">@color/black</item>
-        <item name="colorOnBackground">@color/black</item>
+        <item name="colorSurface">@color/light_surface</item>
+        <item name="colorOnSurface">@color/light_text</item>
+        <item name="colorOnBackground">@color/light_text</item>
+
+        <item name="customAppBg">@color/light_background</item>
+        <item name="customSurfaceBg">@color/light_surface</item>
+        <item name="customTextColor">@color/light_text</item>
+        <item name="customButtonStroke">@color/light_text</item>
+        <item name="customDivider">@color/light_divider</item>
+        <item name="customTabTextColor">#666666</item>
+        <item name="customTabSelectedTextColor">#000000</item>
+        <item name="customTabIndicator">#000000</item>
     </style>
 </resources>

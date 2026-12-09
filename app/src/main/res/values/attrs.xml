@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="customAppBg" format="color" />
+    <attr name="customSurfaceBg" format="color" />
+    <attr name="customTextColor" format="color" />
+    <attr name="customButtonStroke" format="color" />
+    <attr name="customDivider" format="color" />
+    <attr name="customTabTextColor" format="color" />
+    <attr name="customTabSelectedTextColor" format="color" />
+    <attr name="customTabIndicator" format="color" />
+</resources>

@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.kevin.firetvmanager.AdbManager
 import com.kevin.firetvmanager.Prefs
+import com.kevin.firetvmanager.R
 import com.kevin.firetvmanager.ScriptStore
 import com.kevin.firetvmanager.databinding.FragmentEditorBinding
 import kotlinx.coroutines.launch
@@ -33,19 +34,19 @@ class EditorFragment : Fragment() {
 
         binding.btnLoadDefault.setOnClickListener {
             binding.editScript.setText(ScriptStore.readDefault(requireContext()))
-            Toast.makeText(requireContext(), "Versão padrão carregada (ainda não salva).", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), getString(R.string.toast_default_loaded), Toast.LENGTH_SHORT).show()
         }
 
         binding.btnApplyPackages.setOnClickListener {
             val current = binding.editScript.text?.toString().orEmpty()
             val updated = ScriptStore.applyPackages(current, prefs)
             binding.editScript.setText(updated)
-            Toast.makeText(requireContext(), "Nomes de pacote aplicados ao código.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), getString(R.string.toast_packages_applied), Toast.LENGTH_SHORT).show()
         }
 
         binding.btnSaveLocal.setOnClickListener {
             saveLocal()
-            Toast.makeText(requireContext(), "Salvo neste aparelho.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), getString(R.string.toast_saved_local), Toast.LENGTH_SHORT).show()
         }
 
         binding.btnPush.setOnClickListener {
@@ -57,9 +58,9 @@ class EditorFragment : Fragment() {
                 val result = AdbManager.push(ScriptStore.localFile(requireContext()), remotePath)
                 setBusy(false)
                 result.onSuccess {
-                    Toast.makeText(requireContext(), "Script enviado para $remotePath.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.toast_pushed, remotePath), Toast.LENGTH_SHORT).show()
                 }.onFailure { e ->
-                    Toast.makeText(requireContext(), "Falha ao enviar: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(requireContext(), getString(R.string.toast_push_failed, e.message.orEmpty()), Toast.LENGTH_LONG).show()
                 }
             }
         }

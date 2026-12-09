@@ -6,8 +6,7 @@ import android.content.SharedPreferences
 /**
  * Persistent configuration: Fire TV address and the four app packages the
  * remapper script swaps the remote's shortcut buttons to, plus the Live TV
- * package/target. Values here are only ever read/written through this class
- * so every screen stays in sync.
+ * package/target, language preference, and theme mode preference.
  */
 class Prefs(context: Context) {
 
@@ -62,6 +61,14 @@ class Prefs(context: Context) {
         get() = sp.getString(KEY_LIVETV_TARGET, "com.amazon.tv.launcher/.deeplink.activity.RecentDeepLinkActivityDI") ?: ""
         set(value) = sp.edit().putString(KEY_LIVETV_TARGET, value).apply()
 
+    var language: String
+        get() = sp.getString(KEY_LANGUAGE, "pt-BR") ?: "pt-BR"
+        set(value) = sp.edit().putString(KEY_LANGUAGE, value).apply()
+
+    var isDarkMode: Boolean
+        get() = sp.getBoolean(KEY_DARK_MODE, false)
+        set(value) = sp.edit().putBoolean(KEY_DARK_MODE, value).apply()
+
     companion object {
         private const val KEY_IP = "ip"
         private const val KEY_PORT = "port"
@@ -75,5 +82,7 @@ class Prefs(context: Context) {
         private const val KEY_APP4_CODE = "app4_code"
         private const val KEY_LIVETV_PKG = "livetv_package"
         private const val KEY_LIVETV_TARGET = "livetv_target"
+        private const val KEY_LANGUAGE = "language"
+        private const val KEY_DARK_MODE = "dark_mode"
     }
 }

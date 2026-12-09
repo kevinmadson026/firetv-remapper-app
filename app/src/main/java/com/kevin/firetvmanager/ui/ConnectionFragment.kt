@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.kevin.firetvmanager.AdbManager
 import com.kevin.firetvmanager.Prefs
+import com.kevin.firetvmanager.R
 import com.kevin.firetvmanager.ScriptStore
 import com.kevin.firetvmanager.databinding.FragmentConnectionBinding
 import kotlinx.coroutines.launch
@@ -38,7 +39,7 @@ class ConnectionFragment : Fragment() {
             val ip = binding.editIp.text?.toString()?.trim().orEmpty()
             val port = binding.editPort.text?.toString()?.trim()?.toIntOrNull() ?: 5555
             if (ip.isEmpty()) {
-                Toast.makeText(requireContext(), "Informe o IP do Fire TV.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(R.string.toast_enter_ip), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             prefs.ip = ip
@@ -48,11 +49,11 @@ class ConnectionFragment : Fragment() {
                 val result = AdbManager.connect(requireContext(), ip, port)
                 setBusy(false)
                 result.onSuccess {
-                    Toast.makeText(requireContext(), "Conectado a $ip:$port", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.toast_connected, ip, port), Toast.LENGTH_SHORT).show()
                 }.onFailure { e ->
                     Toast.makeText(
                         requireContext(),
-                        "Falha ao conectar: ${e.message}\n\nSe for a primeira vez, aceite o pedido de depuração na tela do Fire TV e tente de novo.",
+                        getString(R.string.toast_connect_failed, e.message.orEmpty()),
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -79,24 +80,24 @@ class ConnectionFragment : Fragment() {
 
                     val localFile = ScriptStore.localFile(context)
                     val pushRes = AdbManager.push(localFile, "/sdcard/firetv-remapper.sh")
-                    check(pushRes.isSuccess) { pushRes.exceptionOrNull()?.message ?: "Falha ao enviar arquivo" }
+                    check(pushRes.isSuccess) { pushRes.exceptionOrNull()?.message ?: getString(R.string.err_push_file) }
 
                     val startRes = AdbManager.shell("cd /sdcard && nohup sh /sdcard/firetv-remapper.sh >/dev/null 2>&1 & sleep 1; sh /sdcard/firetv-remapper.sh status")
-                    check(startRes.isSuccess) { startRes.exceptionOrNull()?.message ?: "Falha ao iniciar script" }
+                    check(startRes.isSuccess) { startRes.exceptionOrNull()?.message ?: getString(R.string.err_start_script) }
 
                     startRes.getOrThrow()
                 }.onSuccess { output ->
                     setBusy(false)
                     Toast.makeText(
                         requireContext(),
-                        "Instalado com êxito! O script padrão agora passou a rodar no Fire TV.\n\n$output",
+                        getString(R.string.toast_script_installed, output),
                         Toast.LENGTH_LONG
                     ).show()
                 }.onFailure { e ->
                     setBusy(false)
                     Toast.makeText(
                         requireContext(),
-                        "Falha ao instalar script: ${e.message}",
+                        getString(R.string.toast_script_install_failed, e.message.orEmpty()),
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -114,9 +115,9 @@ class ConnectionFragment : Fragment() {
     private fun updateStatus() {
         val connected = AdbManager.isConnected
         binding.textStatus.text = if (connected) {
-            "Conectado a ${AdbManager.currentTarget}"
+            getString(R.string.status_connected, AdbManager.currentTarget.orEmpty())
         } else {
-            getString(com.kevin.firetvmanager.R.string.status_disconnected)
+            getString(R.string.status_disconnected)
         }
         binding.btnInstallScript.visibility = if (connected) View.VISIBLE else View.GONE
     }
