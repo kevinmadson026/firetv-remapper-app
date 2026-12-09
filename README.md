@@ -13,11 +13,6 @@
 <a name="english"></a>
 ## 🇺🇸 English
 
-screenshots:
-
-<img width="320" height="1100" alt="79e5d12d-9cc3-4949-b96a-190ad38242f1" src="https://github.com/user-attachments/assets/812fcd30-98a8-458f-aa77-2a98592e9d49" />
-
-
 latest apk link: https://drive.google.com/file/d/156qfevbX2Tl_KEZvAlofnKRwjRctREJ_/view?usp=sharing
 
 
