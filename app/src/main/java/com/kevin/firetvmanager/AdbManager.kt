@@ -45,20 +45,19 @@ object AdbManager {
             return@withContext false
         }
         val running = runCatching {
-            val pgrepRes = dadb?.shell("pgrep -f firetv-remapper.sh")
-            if (pgrepRes != null && pgrepRes.exitCode == 0 && pgrepRes.output.trim().isNotEmpty()) {
-                true
-            } else {
-                val statusRes = dadb?.shell("sh /sdcard/firetv-remapper.sh status")
-                if (statusRes != null && statusRes.exitCode == 0) {
-                    val out = statusRes.output
-                    out.contains("RUNNING", ignoreCase = true) ||
-                    out.contains("WORKER", ignoreCase = true) ||
-                    (out.contains("supervisor=") && !out.contains("supervisor=\n") && !out.endsWith("supervisor="))
-                } else {
-                    false
-                }
-            }
+            val response = dadb?.shell(
+                "P=\$(cat /sdcard/firetv-remapper.supervisor.pid 2>/dev/null); " +
+                    "case \"\$P\" in ''|*[!0-9]*) exit 0;; esac; " +
+                    "kill -0 \"\$P\" 2>/dev/null || exit 0; " +
+                    "S=\$(cat /proc/\$P/stat 2>/dev/null); S=\${S##*) }; " +
+                    "case \"\$S\" in Z*) exit 0;; esac; " +
+                    "C=\$(tr '\\000' ' ' < /proc/\$P/cmdline 2>/dev/null); " +
+                    "case \"\$C\" in *firetv-remapper.sh\\ supervise*) ;; *) exit 0;; esac; " +
+                    "H=\$(cat /sdcard/firetv-remapper.heartbeat 2>/dev/null); " +
+                    "case \"\$H\" in ''|*[!0-9]*) exit 0;; esac; " +
+                    "N=\$(date +%s); [ \$((N-H)) -le 60 ] && echo __REMAPPER_RUNNING__"
+            )
+            response?.exitCode == 0 && response.output.contains("__REMAPPER_RUNNING__")
         }.getOrDefault(false)
 
         setScriptRunningState(running)

@@ -62,6 +62,8 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    private var statusPollingJob: kotlinx.coroutines.Job? = null
+
     override fun onResume() {
         super.onResume()
         if (AdbManager.isConnected) {
@@ -70,6 +72,27 @@ class MainActivity : AppCompatActivity() {
             }
         } else {
             updateLed(false)
+        }
+        startStatusPolling()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        statusPollingJob?.cancel()
+        statusPollingJob = null
+    }
+
+    private fun startStatusPolling() {
+        statusPollingJob?.cancel()
+        statusPollingJob = lifecycleScope.launch {
+            while (true) {
+                kotlinx.coroutines.delay(20_000)
+                if (AdbManager.isConnected) {
+                    AdbManager.checkScriptStatus()
+                } else {
+                    updateLed(false)
+                }
+            }
         }
     }
 

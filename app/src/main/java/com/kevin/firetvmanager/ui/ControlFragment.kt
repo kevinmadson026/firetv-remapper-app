@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.kevin.firetvmanager.AdbManager
-import com.kevin.firetvmanager.R
 import com.kevin.firetvmanager.databinding.FragmentControlBinding
 import kotlinx.coroutines.launch
 
@@ -28,50 +27,54 @@ class ControlFragment : Fragment() {
         updateControls()
 
         binding.btnStop.setOnClickListener {
-            setBusy(true)
-            viewLifecycleOwner.lifecycleScope.launch {
-                AdbManager.shell("pkill -9 -f firetv-remapper.sh; pkill -9 -f getevent")
-                AdbManager.setScriptRunningState(false)
-                setBusy(false)
-                binding.textOutput.text = getString(R.string.msg_stopped)
+            val path = binding.editScriptPath.text?.toString()?.trim()
+                ?.ifEmpty { "/sdcard/firetv-remapper.sh" } ?: "/sdcard/firetv-remapper.sh"
+            val cmd = "sh \"$path\" stop"
+            runCommandWithLog("=== PARANDO SCRIPT ===", cmd) {
+                viewLifecycleOwner.lifecycleScope.launch {
+                    AdbManager.checkScriptStatus()
+                }
             }
         }
 
         binding.btnStart.setOnClickListener {
             val path = binding.editScriptPath.text?.toString()?.trim()
                 ?.ifEmpty { "/sdcard/firetv-remapper.sh" } ?: "/sdcard/firetv-remapper.sh"
-            setBusy(true)
-            viewLifecycleOwner.lifecycleScope.launch {
-                AdbManager.shell("pkill -9 -f firetv-remapper.sh; pkill -9 -f getevent; cd /sdcard && nohup sh \"$path\" >/dev/null 2>&1 & sleep 1")
-                AdbManager.setScriptRunningState(true)
-                setBusy(false)
-                binding.textOutput.text = getString(R.string.msg_started)
+            val cmd = "sh \"$path\""
+            runCommandWithLog("=== INICIANDO SCRIPT ===", cmd) {
+                viewLifecycleOwner.lifecycleScope.launch {
+                    AdbManager.checkScriptStatus()
+                }
             }
         }
 
         binding.btnStatus.setOnClickListener {
             val path = binding.editScriptPath.text?.toString()?.trim()
                 ?.ifEmpty { "/sdcard/firetv-remapper.sh" } ?: "/sdcard/firetv-remapper.sh"
-            run("sh \"$path\" status")
-            viewLifecycleOwner.lifecycleScope.launch {
-                AdbManager.checkScriptStatus()
+            val cmd = "sh \"$path\" status && true"
+            runCommandWithLog("=== VERIFICANDO STATUS ===", cmd) {
+                viewLifecycleOwner.lifecycleScope.launch {
+                    AdbManager.checkScriptStatus()
+                }
             }
         }
 
         binding.btnLog.setOnClickListener {
             val logPath = binding.editLogPath.text?.toString()?.trim()
                 ?.ifEmpty { "/sdcard/firetv-remapper.log" } ?: "/sdcard/firetv-remapper.log"
-            run("tail -n 100 \"$logPath\"")
+            val cmd = "tail -n 100 \"$logPath\" && true"
+            runCommandWithLog("=== ÚLTIMOS LOGS ===", cmd)
         }
     }
 
-    private fun run(command: String) {
+    private fun runCommandWithLog(header: String, command: String, onFinished: (() -> Unit)? = null) {
         setBusy(true)
         viewLifecycleOwner.lifecycleScope.launch {
             val result = AdbManager.shell(command)
             setBusy(false)
-            val errPrefix = getString(R.string.err_prefix, "")
-            binding.textOutput.text = result.getOrElse { "$errPrefix ${it.message}" }
+            val output = result.getOrElse { "Erro: ${it.message}" }
+            binding.textOutput.text = "$header\n\n[Comando executado]:\n$command\n\n[Resultado / Logs]:\n$output"
+            onFinished?.invoke()
         }
     }
 

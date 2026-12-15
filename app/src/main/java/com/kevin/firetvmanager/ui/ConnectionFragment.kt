@@ -89,7 +89,7 @@ class ConnectionFragment : Fragment() {
                     val pushRes = AdbManager.push(localFile, "/sdcard/firetv-remapper.sh")
                     check(pushRes.isSuccess) { pushRes.exceptionOrNull()?.message ?: getString(R.string.err_push_file) }
 
-                    val startRes = AdbManager.shell("pkill -9 -f firetv-remapper.sh; pkill -9 -f getevent; cd /sdcard && nohup sh /sdcard/firetv-remapper.sh >/dev/null 2>&1 & sleep 1; sh /sdcard/firetv-remapper.sh status")
+                    val startRes = AdbManager.shell("sh /sdcard/firetv-remapper.sh")
                     check(startRes.isSuccess) { startRes.exceptionOrNull()?.message ?: getString(R.string.err_start_script) }
 
                     startRes.getOrThrow()
@@ -102,7 +102,7 @@ class ConnectionFragment : Fragment() {
                             Toast.LENGTH_LONG
                         ).show()
                     } else {
-                        AdbManager.setScriptRunningState(true)
+                        AdbManager.checkScriptStatus()
                         Toast.makeText(
                             requireContext(),
                             getString(R.string.toast_script_installed, output),
